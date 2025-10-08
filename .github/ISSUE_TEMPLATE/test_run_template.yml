@@ -1,0 +1,21 @@
+name: New Test Run (Release/Cycle)
+description: Start a test run with a checklist
+title: "[RUN]: <release> - <env>"
+labels: ["type:TestRun"]
+body:
+  - type: input
+    id: release
+    attributes:
+      label: Release / Version
+      placeholder: v0.1.0
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: SITL / Bench / Field
+  - type: textarea
+    id: checklist
+    attributes:
+      label: Checklist
+      description: "List of tests to execute (GitHub supports [ ] and [x] checkboxes)"
+      placeholder: "- [ ] nx-platform — Login & Mission Upload\n- [ ] nx-robotics — Precision Landing"

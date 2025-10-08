@@ -1,0 +1,37 @@
+name: QA Report
+
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: 'Release folder under test-results/ (e.g., Release_0.1.0)'
+        required: true
+        default: 'Release_0.1.0'
+
+jobs:
+  archive-and-notion:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Archive test results
+        if: ${{ github.event.inputs.release != '' }}
+        run: |
+          cd test-results/${{ github.event.inputs.release }}
+          zip -r ../../${{ github.event.inputs.release }}.zip .
+          cd -
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.event.inputs.release }}-artifacts
+          path: ${{ github.event.inputs.release }}.zip
+
+      - name: Notion sync (optional)
+        if: ${{ secrets.NOTION_TOKEN != '' && secrets.NOTION_PAGE_ID != '' }}
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_PAGE_ID: ${{ secrets.NOTION_PAGE_ID }}
+          RELEASE_PATH: ${{ github.event.inputs.release }}
+        run: |
+          python3 tools/notion_sync.py "$RELEASE_PATH"

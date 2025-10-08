@@ -1,0 +1,18 @@
+# OS / editor
+.DS_Store
+*.swp
+.vscode/
+.idea/
+
+# Node / Python / build
+node_modules/
+.venv/
+dist/
+build/
+
+# Artifacts
+test-results/**/artifacts/*
+!.gitkeep
+
+# Logs
+*.log

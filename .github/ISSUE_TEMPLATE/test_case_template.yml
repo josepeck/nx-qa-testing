@@ -1,0 +1,30 @@
+name: New Test Case
+description: Create a test case specification
+title: "[TC]: <domain> - <feature> - <short description>"
+labels: ["type:TestCase"]
+body:
+  - type: input
+    id: jira
+    attributes:
+      label: Jira ID
+      placeholder: NX-1234
+  - type: textarea
+    id: preconditions
+    attributes:
+      label: Preconditions
+      placeholder: Env, data, user role...
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      placeholder: "1) ...\n2) ..."
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+      placeholder: What should happen?
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      placeholder: Links to screenshots/logs (optional)
